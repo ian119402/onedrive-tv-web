@@ -63,6 +63,12 @@ document.addEventListener('keydown', function (e) {
     e.preventDefault(); e.stopPropagation();
     sendKey(461);
   }
+  /* CH keys may arrive as PageUp/PageDown in the TV browser;
+     normalise to the app's CH+/CH- codes (427/428) */
+  if (e.keyCode === 33 || e.keyCode === 34) {
+    e.preventDefault(); e.stopPropagation();
+    sendKey(e.keyCode === 33 ? 428 : 427);
+  }
 }, true);
 /* on-screen pad (pointer click) */
 document.getElementById('webpad').addEventListener('click', function (e) {
