@@ -1,0 +1,276 @@
+/* OneDrive 片庫 — streaming-app UI (Netflix / HBO Max / Disney+ patterns)
+   1920x1080, sofa-distance type scale, nothing under 22px. */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#0a0d13;color:#f2f5fa;
+  font-family:"LG Smart UI","Helvetica Neue",Arial,sans-serif}
+.hidden{display:none!important}
+.screen{position:absolute;inset:0;padding:52px 64px}
+h1{font-size:52px;font-weight:700;letter-spacing:.5px}
+.sub{font-size:27px;color:#a7b4c8;margin-top:14px;line-height:1.55}
+.card{background:#141a26;border:2px solid #232e42;border-radius:20px;
+  padding:40px 48px;margin-top:40px;max-width:1500px}
+.bigcode{font-size:96px;font-weight:800;letter-spacing:14px;color:#5ec8ff;margin:22px 0}
+.btn{display:inline-block;background:rgba(255,255,255,.14);border:3px solid transparent;
+  color:#fff;font-size:29px;font-weight:600;padding:16px 36px;border-radius:12px;
+  margin:14px 16px 0 0;cursor:pointer;transition:transform .15s,background .15s}
+.btn.focus{background:#fff;color:#0a0d13;transform:scale(1.05)}
+input[type=text]{width:960px;font-size:30px;padding:17px 22px;border-radius:12px;
+  border:3px solid #2b3850;background:#0d1220;color:#fff;outline:none;margin-top:20px}
+input[type=text].focus{border-color:#fff}
+.head{display:flex;align-items:center;gap:26px}
+.head h1{font-size:40px}
+.head .path{font-size:26px;color:#93a3ba;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;max-width:900px}
+.head .spacer{flex:1}
+.hbtn{font-size:25px;font-weight:600;padding:11px 24px;border-radius:999px;
+  background:rgba(255,255,255,.10);border:3px solid transparent;cursor:pointer;
+  white-space:nowrap;transition:transform .15s,background .15s}
+.hbtn.focus{background:#fff;color:#0a0d13;transform:scale(1.06)}
+#status{font-size:30px;color:#a7b4c8;margin-top:64px;line-height:1.65;max-width:1300px}
+#toast{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);
+  background:rgba(16,22,34,.96);border:2px solid #33415c;color:#fff;font-size:28px;
+  padding:19px 38px;border-radius:14px;z-index:60;max-width:1500px;text-align:center;
+  box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.warn{color:#ffd76a}
+.err{color:#ff9a9a}
+.badge{position:absolute;top:12px;right:12px;background:rgba(5,8,14,.85);
+  color:#ffd76a;font-size:22px;font-weight:600;padding:5px 13px;border-radius:8px;z-index:3}
+.progress{position:absolute;height:7px;background:rgba(255,255,255,.28);border-radius:4px;overflow:hidden}
+.progress i{display:block;height:100%;background:#e50914;border-radius:4px}
+
+/* ---------- home: hero spotlight + poster rows ---------- */
+.home-screen{padding:40px 0 0 64px}
+.home-screen .head{padding-right:64px}
+#homewrap{position:absolute;left:0;right:0;top:128px;bottom:0;overflow:hidden}
+#homerows{transition:transform .3s ease-out;will-change:transform}
+.hero{position:relative;height:400px;margin:14px 64px 8px 0;border-radius:20px;
+  overflow:hidden;background:#141a26}
+.hero-bg{position:absolute;inset:0;background:center 30%/cover no-repeat}
+.hero-shade{position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(10,13,19,.96) 0%,rgba(10,13,19,.82) 38%,rgba(10,13,19,.18) 72%,rgba(10,13,19,0) 100%),
+  linear-gradient(transparent 55%,rgba(10,13,19,.75))}
+.hero-info{position:absolute;left:56px;top:50%;transform:translateY(-50%);max-width:980px}
+.hero-kicker{font-size:24px;font-weight:700;letter-spacing:3px;color:#5ec8ff;margin-bottom:14px}
+.hero-title{font-size:68px;font-weight:800;line-height:1.12;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hero-meta{font-size:27px;color:#c9d5e6;margin-top:16px;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.hero-summary{font-size:26px;line-height:1.5;color:#b6c3d6;margin-top:14px;max-width:900px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hero-btn{display:inline-block;margin-top:26px;background:#fff;color:#0a0d13;
+  font-size:29px;font-weight:700;padding:15px 42px;border-radius:12px;cursor:pointer;
+  border:3px solid transparent;transition:transform .15s}
+.hero-btn.focus{transform:scale(1.07);border-color:#5ec8ff;
+  box-shadow:0 0 0 4px rgba(94,200,255,.45)}
+.hrow{height:480px;padding-left:64px;content-visibility:auto;
+  contain-intrinsic-size:auto 480px}
+.hrow-title{font-size:34px;font-weight:700;margin:22px 0 18px}
+.htrack{display:flex;gap:32px;transition:transform .3s ease-out;will-change:transform;
+  padding:10px 0 10px 4px}
+.ptile{width:220px;flex:0 0 220px;cursor:pointer;position:relative;
+  transition:transform .18s ease-out}
+.ptile.focus{transform:scale(1.07);z-index:2}
+.poster{width:220px;height:330px;border-radius:12px;border:3px solid transparent;
+  background:#18202f center/cover no-repeat;display:flex;align-items:center;
+  justify-content:center;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+.ptile.focus .poster{border-color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.65)}
+.ph-title{font-size:32px;font-weight:700;text-align:center;padding:22px;line-height:1.35;
+  overflow-wrap:break-word;max-width:100%;
+  display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;
+  color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.pname{font-size:26px;font-weight:600;margin-top:14px;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.pmeta{font-size:23px;color:#93a3ba;margin-top:4px;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis}
+.ptile .progress{left:0;right:0;bottom:76px}
+
+/* ---------- detail: hero + season pills + episode rows ---------- */
+.detail-screen{position:absolute;inset:0;background:#0a0d13}
+.backdrop{position:absolute;left:0;right:0;top:0;height:680px;
+  background:center 25%/cover no-repeat}
+.detail-shade{position:absolute;left:0;right:0;top:0;height:680px;background:
+  linear-gradient(90deg,rgba(10,13,19,.97) 0%,rgba(10,13,19,.90) 42%,rgba(10,13,19,.35) 75%,rgba(10,13,19,.08) 100%),
+  linear-gradient(transparent 42%,rgba(10,13,19,.88) 82%,#0a0d13 100%)}
+.detail-inner{padding:56px 64px}
+.detail-info{max-width:1060px;position:relative;z-index:2}
+.detail-info h1{font-size:72px;font-weight:800;line-height:1.12;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.detail-orig{font-size:27px;color:#93a3ba;margin-top:10px;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.detail-meta{font-size:28px;color:#d7e1ef;margin-top:18px;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.detail-summary{font-size:28px;color:#c2cfe0;line-height:1.55;margin-top:16px;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.stabs{position:relative;z-index:2;margin-top:30px;display:flex;gap:16px;flex-wrap:wrap}
+.stab{font-size:27px;font-weight:600;padding:12px 32px;border-radius:999px;
+  background:rgba(255,255,255,.12);border:3px solid transparent;cursor:pointer;
+  transition:transform .15s,background .15s}
+.stab.active{background:#fff;color:#0a0d13}
+.stab.focus{border-color:#5ec8ff;transform:scale(1.07)}
+#epwrap{position:absolute;left:64px;right:64px;top:648px;bottom:36px;overflow:hidden}
+#eplist{transition:transform .25s ease-out;will-change:transform;padding:6px}
+.eprow{display:flex;align-items:center;gap:32px;height:150px;margin-bottom:14px;
+  background:rgba(255,255,255,.045);border:3px solid transparent;border-radius:16px;
+  padding:14px 28px 14px 16px;cursor:pointer;transition:transform .15s,background .15s}
+.eprow.focus{border-color:#fff;background:rgba(255,255,255,.11);transform:scale(1.012)}
+.epstill{position:relative;width:216px;height:122px;flex:0 0 216px;border-radius:10px;
+  background:#18202f center/cover no-repeat;overflow:hidden}
+.epstill .epbadge{position:absolute;left:10px;bottom:10px;background:rgba(5,8,14,.85);
+  color:#fff;font-size:23px;font-weight:700;padding:3px 12px;border-radius:7px}
+.epstill .progress{left:0;right:0;bottom:0;height:8px;border-radius:0}
+.epnum{display:flex;align-items:center;justify-content:center;font-size:46px;
+  font-weight:800;color:#5ec8ff}
+.epmain{flex:1;min-width:0}
+.epname{font-size:30px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.epmeta{font-size:23px;color:#93a3ba;margin-top:6px;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.epsummary{font-size:26px;color:#aebccf;line-height:1.45;margin-top:7px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.epplay{flex:0 0 auto;width:64px;height:64px;border-radius:50%;
+  border:3px solid rgba(255,255,255,.55);color:#fff;font-size:26px;
+  display:flex;align-items:center;justify-content:center;padding-left:5px}
+.eprow.focus .epplay{background:#fff;color:#0a0d13;border-color:#fff}
+
+/* ---------- folder grid (fallback view) ---------- */
+#gridwrap{position:absolute;left:64px;right:64px;top:176px;bottom:48px;overflow:hidden}
+#grid{position:relative;transition:transform .25s ease-out;will-change:transform}
+.tile{position:absolute;width:332px;height:252px;background:#141a26;
+  border:3px solid transparent;border-radius:16px;padding:16px;cursor:pointer;
+  overflow:hidden;transition:transform .15s,background .15s}
+.tile.focus{border-color:#fff;background:#1b2436;transform:scale(1.035);z-index:2}
+.tile .thumb{width:100%;height:128px;border-radius:10px;
+  background:#0d1220 center/cover no-repeat;display:flex;align-items:center;
+  justify-content:center;font-size:60px;color:#3d5a86}
+.tile .name{font-size:25px;line-height:1.3;margin-top:12px;height:66px;
+  overflow:hidden;word-break:break-all}
+.tile .meta{font-size:22px;color:#93a3ba;margin-top:2px;white-space:nowrap;overflow:hidden}
+.tile .progress{left:16px;right:16px;bottom:10px}
+
+/* ---------- player OSD ---------- */
+#player{position:absolute;inset:0;background:#000}
+#player video{width:100%;height:100%}
+#osd{position:absolute;left:0;right:0;bottom:0;padding:90px 64px 48px;
+  background:linear-gradient(transparent,rgba(0,0,0,.9));transition:opacity .3s}
+#osd .ptitle{font-size:44px;font-weight:700;margin-bottom:20px;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+#bar{height:10px;background:rgba(255,255,255,.28);border-radius:5px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:#e50914;border-radius:5px}
+#osd .prow{display:flex;align-items:baseline;gap:36px;margin-top:16px}
+#osd .ptime{font-size:28px;color:#e2eaf5}
+#osd .phint{font-size:24px;color:#93a3ba}
+video::cue{font-size:44px;background:rgba(0,0,0,.65);color:#fff}
+#osd #pinfo{font-size:26px;color:#ffd479;margin:0 0 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#osd .pnext{font-size:26px;color:#9fd8ff;margin:-8px 0 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* skip intro button (first 90s, yellow key) */
+#skipintro{position:absolute;right:64px;bottom:230px;z-index:20;
+  background:rgba(10,13,19,.88);border:3px solid #fff;color:#fff;
+  font-size:30px;font-weight:700;padding:18px 40px;border-radius:12px;
+  cursor:pointer;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+/* Netflix-style next episode card */
+#nextcard{position:absolute;right:64px;bottom:230px;z-index:20;
+  display:flex;gap:28px;width:760px;background:rgba(10,13,19,.94);
+  border:2px solid #33415c;border-radius:18px;padding:26px;
+  box-shadow:0 20px 60px rgba(0,0,0,.65)}
+#nextcard.hidden{display:none!important}
+.nc-still{flex:0 0 280px;height:158px;border-radius:12px;
+  background:#18202f center/cover no-repeat}
+.nc-body{flex:1;min-width:0}
+.nc-kicker{font-size:25px;font-weight:700;letter-spacing:2px;color:#5ec8ff}
+.nc-title{font-size:34px;font-weight:800;line-height:1.25;margin-top:8px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nc-summary{font-size:25px;line-height:1.45;color:#b6c3d6;margin-top:10px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nc-hint{font-size:24px;color:#93a3ba;margin-top:14px}
+/* buffering spinner (v1.5.4): centre overlay, no filename */
+#buffering{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  z-index:15;display:flex;flex-direction:column;align-items:center;gap:26px;
+  pointer-events:none}
+#buffering.hidden{display:none!important}
+#buffering .spin{width:96px;height:96px;border-radius:50%;
+  border:10px solid rgba(255,255,255,.22);border-top-color:#e50914;
+  animation:odtv-spin .9s linear infinite}
+#buffering .buf-text{font-size:30px;font-weight:600;color:#e2eaf5;
+  text-shadow:0 2px 12px rgba(0,0,0,.8)}
+@keyframes odtv-spin{to{transform:rotate(360deg)}}
+
+/* v1.5.8 settings: D-pad focus scrolls, diagnostics collapsed/wrapped */
+.settings-scroll{max-height:calc(100vh - 190px);overflow-y:auto;
+  overflow-x:hidden;scroll-behavior:smooth;padding-bottom:56px}
+.settings-scroll .btn{scroll-margin:28px 0}
+.diag-text{word-break:break-all;overflow-wrap:anywhere;white-space:pre-wrap;
+  font-size:23px;background:rgba(255,255,255,.05);border-radius:12px;
+  padding:18px 22px}
+
+/* v1.5.9 focus memory: detail episode list scrolls to the
+   remembered episode on open (transform set by paintDetailFocus);
+   long original titles/meta stay one line so season tabs never
+   slide under the episode list. */
+
+/* v1.6.3 detail D-pad: watchlist button is focusable in the tab
+   row (align with the season pills, no generic .btn top margin);
+   key hint sits top-right over the backdrop, clear of the title. */
+.stabs{align-items:center}
+.stabs .btn{margin:0}
+.detail-hint{position:absolute;right:64px;top:56px;z-index:2;
+  font-size:24px;font-weight:600;color:#c9d5e6;
+  background:rgba(10,13,19,.72);border:2px solid rgba(255,255,255,.22);
+  border-radius:999px;padding:10px 26px;white-space:nowrap;
+  pointer-events:none}
+
+/* v1.6.6 lazy home posters: title placeholder shows until the
+   poster background loads inside the focus window. */
+.poster.has-poster .ph-title{display:none}
+
+/* v1.6.7 home-row paging: position + ff/rw jump hint beside the
+   focused row title, clear of the posters below it. */
+.hrow-pos{font-size:24px;font-weight:600;color:#93a3ba;margin-left:22px}
+
+/* v1.7.2 empty folder/search grid: centred persistent panel
+   under the header instead of a blank grid; focus stays on a
+   header button (painted by paintFocus). */
+.empty-state{position:absolute;left:64px;right:64px;top:300px;
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;padding:0 200px}
+.empty-icon{width:110px;height:110px;border-radius:50%;
+  border:3px solid rgba(255,255,255,.28);color:#5ec8ff;
+  font-size:44px;display:flex;align-items:center;
+  justify-content:center;padding-left:8px;margin-bottom:36px}
+.empty-title{font-size:46px;font-weight:800}
+.empty-hint{font-size:28px;line-height:1.6;color:#a7b4c8;
+  margin-top:18px;max-width:1180px}
+
+/* v1.9.0 watched ticks: done episode check on the still corner,
+   green 已睇完 label in the episode meta line, folder-grid badge */
+.epdone{position:absolute;right:10px;top:10px;width:44px;height:44px;
+  border-radius:50%;background:#1f9d55;color:#fff;font-size:27px;
+  font-weight:800;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(0,0,0,.5);z-index:3}
+.done-label{color:#4ade80;font-weight:700}
+.badge.done-badge{color:#4ade80}
+
+/* v1.9.5 category jump menu: overlay grid of every home row;
+   cell 64px + 12px gap = CAT_MENU_ROW_H (76) in app.js, window
+   shows CAT_MENU_VISIBLE_ROWS (9) rows and scrolls by transform */
+#catmenu{position:absolute;inset:0;z-index:50;
+  background:rgba(4,6,10,.78);display:flex;align-items:center;
+  justify-content:center}
+.catmenu-panel{width:1560px;background:#111826;
+  border:2px solid #2b3850;border-radius:24px;padding:40px 48px 44px;
+  box-shadow:0 30px 90px rgba(0,0,0,.65)}
+.catmenu-head{display:flex;align-items:baseline;gap:36px;
+  margin-bottom:28px}
+.catmenu-title{font-size:44px;font-weight:800}
+.catmenu-hint{font-size:24px;color:#93a3ba}
+.catmenu-window{height:672px;overflow:hidden}
+.catmenu-grid{display:grid;grid-template-columns:repeat(3,1fr);
+  gap:12px;transition:transform .25s ease-out;will-change:transform}
+.catitem{display:flex;align-items:center;gap:16px;height:64px;
+  padding:0 26px;background:rgba(255,255,255,.06);
+  border:3px solid transparent;border-radius:14px;cursor:pointer;
+  font-size:29px;font-weight:600;white-space:nowrap;overflow:hidden}
+.catitem.focus{background:#fff;color:#0a0d13;transform:scale(1.03)}
+.catitem-title{flex:1;overflow:hidden;text-overflow:ellipsis}
+.catitem-here{font-size:22px;font-weight:700;color:#5ec8ff}
+.catitem.focus .catitem-here{color:#0b6fa8}
+.catitem-count{font-size:24px;color:#93a3ba}
+.catitem.focus .catitem-count{color:#43536b}

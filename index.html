@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OneDrive 片庫</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" class="hidden"></div>
+<script>
+window.__PLATFORM = 'web';
+/* Samsung TV browser: Back key = 10009, app expects 461 */
+document.addEventListener('keydown', function (e) {
+  if (e.keyCode === 10009) {
+    e.preventDefault(); e.stopPropagation();
+    var ev = new KeyboardEvent('keydown', { bubbles: true, cancelable: true });
+    Object.defineProperty(ev, 'keyCode', { value: 461 });
+    Object.defineProperty(ev, 'which', { value: 461 });
+    document.dispatchEvent(ev);
+  }
+}, true);
+</script>
+<script src="app.js"></script>
+</body>
+</html>
