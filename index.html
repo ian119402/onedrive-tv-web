@@ -5,22 +5,67 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OneDrive 片庫</title>
 <link rel="stylesheet" href="style.css">
+<style>
+/* web build only: Samsung TV browser intercepts remote arrows for
+   pointer/spatial navigation, so the app may never see keydown.
+   Provide clickable focus targets + an on-screen pad that feeds
+   the app the same key codes a TV remote would. */
+.card:focus,.tile:focus,.hbtn:focus,.btn:focus,.ptile:focus,.ep:focus{
+  outline:4px solid #fff;outline-offset:2px}
+#webpad{position:fixed;right:24px;bottom:24px;z-index:9999;
+  display:grid;grid-template-columns:64px 64px 64px;gap:8px;opacity:.92}
+#webpad button{height:56px;font-size:24px;border-radius:12px;
+  border:1px solid rgba(255,255,255,.5);background:rgba(20,26,38,.88);
+  color:#fff;cursor:pointer}
+#webpad .wide{grid-column:span 3;font-size:20px;height:48px}
+</style>
 </head>
 <body>
 <div id="app"></div>
 <div id="toast" class="hidden"></div>
+<div id="webpad">
+  <span></span><button data-k="38">↑</button><span></span>
+  <button data-k="37">←</button><button data-k="13">OK</button><button data-k="39">→</button>
+  <span></span><button data-k="40">↓</button><span></span>
+  <button class="wide" data-k="461">返回</button>
+</div>
 <script>
 window.__PLATFORM = 'web';
+function sendKey(code) {
+  var ev = new KeyboardEvent('keydown', { bubbles: true, cancelable: true });
+  Object.defineProperty(ev, 'keyCode', { value: code });
+  Object.defineProperty(ev, 'which', { value: code });
+  document.dispatchEvent(ev);
+}
 /* Samsung TV browser: Back key = 10009, app expects 461 */
 document.addEventListener('keydown', function (e) {
   if (e.keyCode === 10009) {
     e.preventDefault(); e.stopPropagation();
-    var ev = new KeyboardEvent('keydown', { bubbles: true, cancelable: true });
-    Object.defineProperty(ev, 'keyCode', { value: 461 });
-    Object.defineProperty(ev, 'which', { value: 461 });
-    document.dispatchEvent(ev);
+    sendKey(461);
   }
 }, true);
+/* on-screen pad (pointer click) */
+document.getElementById('webpad').addEventListener('click', function (e) {
+  var k = e.target && e.target.getAttribute && e.target.getAttribute('data-k');
+  if (k) { e.preventDefault(); sendKey(parseInt(k, 10)); }
+});
+/* mouse wheel / pointer scroll -> up/down */
+var lastWheel = 0;
+document.addEventListener('wheel', function (e) {
+  var now = Date.now();
+  if (now - lastWheel < 250) return;
+  lastWheel = now;
+  sendKey(e.deltaY > 0 ? 40 : 38);
+}, { passive: true });
+/* make clickable tiles focusable so browser spatial navigation
+   (remote arrows) can land on them and OK clicks through */
+function makeFocusable(root) {
+  var els = root.querySelectorAll('.card,.tile,.hbtn,.btn,.ptile,.ep');
+  for (var i = 0; i < els.length; i++)
+    if (!els[i].hasAttribute('tabindex')) els[i].setAttribute('tabindex', '0');
+}
+new MutationObserver(function () { makeFocusable(document); })
+  .observe(document.getElementById('app'), { childList: true, subtree: true });
 </script>
 <script src="app.js"></script>
 </body>
