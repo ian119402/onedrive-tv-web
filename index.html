@@ -10,7 +10,7 @@
    pointer/spatial navigation, so the app may never see keydown.
    Provide clickable focus targets + an on-screen pad that feeds
    the app the same key codes a TV remote would. */
-.card:focus,.tile:focus,.hbtn:focus,.btn:focus,.ptile:focus,.ep:focus{
+.card:focus,.tile:focus,.hbtn:focus,.btn:focus,.ptile:focus,.eprow:focus{
   outline:4px solid #fff;outline-offset:2px}
 #webpad{position:fixed;right:24px;bottom:24px;z-index:9999;
   display:grid;grid-template-columns:64px 64px 64px;gap:8px;opacity:.92}
@@ -60,12 +60,28 @@ document.addEventListener('wheel', function (e) {
 /* make clickable tiles focusable so browser spatial navigation
    (remote arrows) can land on them and OK clicks through */
 function makeFocusable(root) {
-  var els = root.querySelectorAll('.card,.tile,.hbtn,.btn,.ptile,.ep');
+  var els = root.querySelectorAll('.card,.tile,.hbtn,.btn,.ptile,.eprow,#hero-btn');
   for (var i = 0; i < els.length; i++)
     if (!els[i].hasAttribute('tabindex')) els[i].setAttribute('tabindex', '0');
 }
+makeFocusable(document);
 new MutationObserver(function () { makeFocusable(document); })
   .observe(document.getElementById('app'), { childList: true, subtree: true });
+/* Browser spatial navigation moves DOM focus with remote arrows;
+   mirror that into the app's own focus via mouseenter (tiles and
+   hero already sync focus on hover), so the white frame follows. */
+document.addEventListener('focusin', function (e) {
+  var el = e.target;
+  if (el && el.dispatchEvent)
+    el.dispatchEvent(new MouseEvent('mouseenter', { bubbles: false }));
+});
+/* give spatial navigation a starting point inside the page */
+setTimeout(function () {
+  var first = document.getElementById('hero-btn') ||
+              document.querySelector('.ptile,.hbtn');
+  if (first && (!document.activeElement ||
+      document.activeElement === document.body)) first.focus();
+}, 1500);
 </script>
 <script src="app.js"></script>
 </body>
