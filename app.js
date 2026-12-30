@@ -4089,7 +4089,7 @@
     opts = opts || {};
     if (!opts.isSeries)
       return { action: 'toast',
-        message: '電影無片頭可跳（黃色鍵係劇集跳片頭）' };
+        message: '電影無片頭可跳' };
     var from = +opts.currentTime;
     if (!isFinite(from) || from < 0) from = 0;
     var dur = +opts.duration || 0;
@@ -4118,7 +4118,7 @@
      the old silent no-op (last episode / movie, both platforms). */
   function noNextEpisodeToast(isSeries) {
     return isSeries ? '已經係最後一集，無下一集'
-      : '電影無下一集（綠色鍵係劇集下一集）';
+      : '電影無下一集';
   }
   /* --- auto next episode trigger (pure state machine) ---
      Real-TV failure: relying on 'ended' alone misses episodes where
@@ -5469,7 +5469,7 @@
     var c = Math.max(0, Math.min(count - 1, col || 0));
     return (c + 1) + ' / ' + count +
       (count > HOME_ROW_PAGE ? '　快進／快退鍵跳頁' : '') +
-      (rowCount > HOME_CHANNEL_PAGE ? '　CH+/CH− 跳行' : '');
+      (rowCount > HOME_CHANNEL_PAGE ? '' : '');
   }
 
   /* Channel-key row paging (v1.10.30, interface): CH+/CH- were
@@ -7718,7 +7718,7 @@
     el.innerHTML = '<div class="catmenu-panel">' +
       '<div class="catmenu-head"><span class="catmenu-title">分類</span>' +
       '<span class="catmenu-hint">方向鍵揀　OK 跳去嗰行　' +
-      '快進／快退鍵跳頁　CH+/CH− 跳頁　返回鍵關閉</span></div>' +
+      '快進／快退鍵跳頁　返回鍵關閉</span></div>' +
       '<div class="catmenu-window"><div class="catmenu-grid" ' +
       'id="catmenu-grid">' +
       items.map(function (it, i) {
@@ -7809,8 +7809,8 @@
   }
   function watchlistBtnLabel(entry) {
     return isInWatchlist(watchlistStore(), entry.key)
-      ? '✓ 已加入我的片單（藍色鍵移除）'
-      : '＋ 加入我的片單（藍色鍵）';
+      ? '✓ 已加入我的片單（再撳移除）'
+      : '＋ 加入我的片單';
   }
   function renderDetail(keepFocus) {
     var entry = state.detail;
@@ -7897,7 +7897,7 @@
         ' 集　數字鍵跳集' +
         (((entry.seasons[state.detailSeason] || []).length >
             DETAIL_EP_CHANNEL_PAGE)
-          ? '　CH+/CH− 跳 50 集' : '') +
+          ? '' : '') +
         ((entry.seasonList || []).length > DETAIL_TAB_PAGE
           ? '　快進／快退鍵跳季' : '') +
         '　藍色鍵片單</div>' +
@@ -8748,9 +8748,9 @@
       '<div class="prow"><span class="ptime">載入中…</span>' +
       '<span class="phint">OK 播放/暫停　◀ ▶ ±10 秒　▲ ▼ ±60 秒' +
       '　數字鍵 0–9 跳去 0%–90%　CH+／CH- 播放速度' +
-      '　紅色鍵字幕開關　藍色鍵片單　資訊鍵詳情' +
+      '　右下角掣：字幕／片單／下一集／跳片頭' +
       (isSeries ? '　黃色鍵跳過片頭' : '') +
-      (nextRec ? '　綠色鍵下一集' : '') + '　返回鍵退出</span>' +
+      '' + '　返回鍵退出</span>' +
       '</div></div></div>';
     var vid = document.getElementById('vid');
     var osd = document.getElementById('osd');
@@ -9040,7 +9040,7 @@
       if (nextState.counting || nextState.cancelled) return;
       if (!autoNextOn()) {   /* v1.10.43: offer, never auto-play */
         showNextCard();
-        toast('自動下一集已關閉（OK／綠色鍵即播下一集，返回鍵取消）',
+        toast('自動下一集已關閉（OK 即播下一集，返回鍵取消）',
           5000);
         return;
       }
@@ -9476,7 +9476,7 @@
           vid.appendChild(track);
           if (vid.textTracks[0])
             vid.textTracks[0].mode = subsOn ? 'showing' : 'hidden';
-          if (subsOn) toast('已載入字幕（紅色鍵可開關）', 3500);
+          if (subsOn) toast('已載入字幕', 3500);
         }).catch(function () {});
       };
       if (side['@microsoft.graph.downloadUrl']) loadSub(side['@microsoft.graph.downloadUrl']);
@@ -9669,7 +9669,7 @@
       if (decision === 'start-countdown') startNextCountdown();
       else if (decision === 'show-card') {
         showNextCard();
-        toast('自動下一集已關閉（OK／綠色鍵即播下一集，返回鍵取消）',
+        toast('自動下一集已關閉（OK 即播下一集，返回鍵取消）',
           5000);
       }
       else {
