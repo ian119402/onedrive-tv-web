@@ -72,6 +72,13 @@ document.addEventListener('keydown', function (e) {
   /* number keys as D-pad on web (CH rocker covers up/down;
      left/right have no key). Detail page keeps number-key
      episode jump, so only map when no episode rows shown. */
+  /* volume rocker as left/right (CH rocker is up/down).
+     preventDefault may or may not stop the TV volume change. */
+  var volMap = { 447: 39, 448: 37, 175: 39, 174: 37 };
+  if (volMap[e.keyCode] && !document.getElementById('player')) {
+    e.preventDefault(); e.stopPropagation();
+    sendKey(volMap[e.keyCode]);
+  }
   var numMap = { 52: 37, 54: 39, 50: 38, 56: 40, 53: 13 };
   if (numMap[e.keyCode] && !document.querySelector('.eprow')) {
     e.preventDefault(); e.stopPropagation();
