@@ -69,6 +69,14 @@ document.addEventListener('keydown', function (e) {
     e.preventDefault(); e.stopPropagation();
     sendKey(e.keyCode === 33 ? 428 : 427);
   }
+  /* number keys as D-pad on web (CH rocker covers up/down;
+     left/right have no key). Detail page keeps number-key
+     episode jump, so only map when no episode rows shown. */
+  var numMap = { 52: 37, 54: 39, 50: 38, 56: 40, 53: 13 };
+  if (numMap[e.keyCode] && !document.querySelector('.eprow')) {
+    e.preventDefault(); e.stopPropagation();
+    sendKey(numMap[e.keyCode]);
+  }
 }, true);
 /* on-screen pad (pointer click) */
 document.getElementById('webpad').addEventListener('click', function (e) {
