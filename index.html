@@ -51,6 +51,24 @@ function fitStage() {
 }
 window.addEventListener('resize', fitStage);
 fitStage();
+function sendKey(code) {
+  var ev = new KeyboardEvent('keydown', { bubbles: true, cancelable: true });
+  Object.defineProperty(ev, 'keyCode', { value: code });
+  Object.defineProperty(ev, 'which', { value: code });
+  document.dispatchEvent(ev);
+}
+/* Samsung TV browser: Back key = 10009, app expects 461 */
+document.addEventListener('keydown', function (e) {
+  if (e.keyCode === 10009) {
+    e.preventDefault(); e.stopPropagation();
+    sendKey(461);
+  }
+}, true);
+/* on-screen pad (pointer click) */
+document.getElementById('webpad').addEventListener('click', function (e) {
+  var k = e.target && e.target.getAttribute && e.target.getAttribute('data-k');
+  if (k) { e.preventDefault(); sendKey(parseInt(k, 10)); }
+});
 /* mouse wheel / pointer scroll -> up/down */
 var lastWheel = 0;
 document.addEventListener('wheel', function (e) {
